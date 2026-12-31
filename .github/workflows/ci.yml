@@ -1,1 +1,34 @@
 
+name: Static Website Development
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  development:
+    name: Development Job
+    runs-on: ubuntu-latest
+    environment: development
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Show Project Files
+        run: ls -la
+
+      - name: Check HTML File
+        run: |
+          if [ -f index.html ]; then
+            echo "HTML file found!"
+          else
+            echo "HTML file missing!"
+            exit 1
+          fi
+
+      - name: Success Message
+        run: echo "Development workflow completed successfully!"
